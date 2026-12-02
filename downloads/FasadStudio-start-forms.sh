@@ -5,7 +5,7 @@ project=/srv/fasadstudio-review
 runtime="$project/runtime/node-v24.23.0/bin/node"
 unit=/etc/systemd/system/fasadstudio-review.service
 config="$project/.env"
-domain=${1:-facadstudio.pro}
+domain=${1:-fasadstudio.pro}
 if [[ "$EUID" != 0 || ! "$domain" =~ ^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$ ]]; then
   printf '%s\n' 'Запустите от root и укажите имя домена без https://.' >&2
   exit 1
