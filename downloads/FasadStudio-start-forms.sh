@@ -13,6 +13,8 @@ fi
 test -x "$runtime"
 test -f "$project/site/index.html"
 test -f "$project/server/inquiries.mjs"
+test -f "$project/package.json"
+chmod a+r "$project/package.json"
 if systemctl is-active --quiet fasadstudio-review; then
   grep -Fxq "SITE_URL=https://$domain/" "$config" || { printf '%s\n' 'Сервис уже работает с другим доменом.' >&2; exit 1; }
   systemctl is-active fasadstudio-review
